@@ -1,0 +1,63 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-12">
+    <div class="glass-panel p-8 rounded-2xl text-center space-y-3">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#00F0FF]/20 text-[#00F0FF] border border-[#00F0FF]/30" data-i18n="contact-badge">KÊNH KẾT NỐI TRẠM</span>
+        <h1 class="cyber-font text-3xl font-extrabold text-white neon-text" data-i18n="contact-title">LIÊN HỆ TRỢ GIÚP</h1>
+        <p class="text-slate-300 text-sm" data-i18n="contact-desc">Gửi lời nhắn hỗ trợ tới trung tâm điều hành Shop Giày TP.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Contact Form -->
+        <div class="glass-panel p-6 sm:p-8 rounded-2xl space-y-4">
+            <h3 class="cyber-font font-bold text-base text-white border-b border-[#00F0FF]/20 pb-3" data-i18n="contact-form-title">GỬI LỜI NHẮN ĐẾN TRẠM</h3>
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 uppercase mb-1" data-i18n="contact-name">Họ và tên</label>
+                    <input type="text" name="name" required class="w-full bg-slate-900 border border-[#00F0FF]/30 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#00F0FF]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 uppercase mb-1" data-i18n="contact-email">Địa chỉ Email</label>
+                    <input type="email" name="email" required class="w-full bg-slate-900 border border-[#00F0FF]/30 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#00F0FF]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 uppercase mb-1" data-i18n="contact-subject">Tiêu đề hỗ trợ</label>
+                    <input type="text" name="subject" required class="w-full bg-slate-900 border border-[#00F0FF]/30 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#00F0FF]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 uppercase mb-1" data-i18n="contact-message">Nội dung tin nhắn</label>
+                    <textarea name="message" required rows="4" class="w-full bg-slate-900 border border-[#00F0FF]/30 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#00F0FF]"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl neon-btn text-xs uppercase tracking-wider" data-i18n="contact-submit">GỬI TIN NHẮN</button>
+            </form>
+        </div>
+
+        <!-- Store Info & Connection -->
+        <div class="glass-panel p-6 sm:p-8 rounded-2xl space-y-6 flex flex-col justify-between">
+            <div class="space-y-4">
+                <h3 class="cyber-font font-bold text-base text-white border-b border-[#00F0FF]/20 pb-3" data-i18n="contact-info-title">THÔNG TIN KẾT NỐI TRẠM</h3>
+                <div class="space-y-3 text-sm text-slate-300">
+                    <div class="flex items-start space-x-3">
+                        <svg class="w-5 h-5 text-[#00F0FF] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span>Trạm Không Gian Cyber-Space Sector 7, Tầng 2026, Thành phố TP.</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5 text-[#00F0FF] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        <span>Hotline Năng Lượng: (+84) 909.2026.TP</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5 text-[#00F0FF] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <span>Email Tín Hiệu: support@shopgiaytp.cyber</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-[#00F0FF]/30 space-y-2">
+                <span class="cyber-font text-xs font-bold text-[#00F0FF]" data-i18n="contact-status-title">TRẠNG THÁI HOẠT ĐỘNG TRẠM</span>
+                <p class="text-xs text-slate-300">Hệ thống trực tuyến 24/7. Mọi tin nhắn liên hệ sẽ được phản hồi trong vòng 10 chu kỳ quay quỹ đạo.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,191 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+    <!-- Product 3D Interactive Hologram & Multi-Angle Showcase -->
+    <div class="space-y-4">
+        <div class="glass-panel rounded-2xl p-4 overflow-hidden border border-[var(--primary-neon)] relative group h-[460px] flex flex-col items-center justify-between bg-slate-950/70">
+            <div class="absolute inset-0 bg-gradient-to-tr from-[var(--primary-neon)]/10 to-[var(--secondary-neon)]/10 pointer-events-none"></div>
+            
+            <!-- 3D Hologram Stage & Gallery Switcher -->
+            <div id="shoe3DContainer" class="relative w-full h-[350px] flex items-center justify-center cursor-grab active:cursor-grabbing perspective-[1000px]">
+                <div id="shoeCard" class="w-72 h-72 relative transition-transform duration-75 ease-out transform-gpu flex items-center justify-center">
+                    <div id="shoeInnerBox" class="absolute inset-0 rounded-2xl border border-[var(--primary-neon)]/40 bg-gradient-to-tr from-slate-900/90 to-slate-800/80 shadow-[0_0_40px_rgba(0,240,255,0.2)] flex items-center justify-center p-6 transition-transform duration-300">
+                        <img id="activeShoeImg" src="{{ product.image_url|default:'https://images.unsplash.com/photo-1542291026-7eec264c27ff' }}" alt="{{ product.name }}" class="w-full h-64 object-cover rounded-xl filter drop-shadow-[0_15px_25px_rgba(0,0,0,0.8)] pointer-events-none transition-all duration-300">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive HUD Toolbar: Gallery Angle Switcher & Detail Zoom -->
+            <div class="relative z-10 w-full flex flex-col sm:flex-row items-center justify-between gap-2 bg-slate-900/90 px-4 py-2.5 rounded-xl border border-[var(--primary-neon)]/30 text-xs">
+                <div class="flex items-center space-x-2">
+                    <span class="text-[var(--primary-neon)] font-bold tracking-wider flex items-center space-x-1.5">
+                        <span class="w-2 h-2 rounded-full bg-[var(--primary-neon)] animate-ping"></span>
+                        <span>GÓC QUAY CHI TIẾT</span>
+                    </span>
+                    <div class="flex items-center space-x-1">
+                        <button onclick="switchAngle(0)" id="btnAngle0" class="px-2.5 py-1 rounded bg-[var(--primary-neon)] text-black font-bold transition angle-tab" title="Góc Chính Diện">01</button>
+                        <button onclick="switchAngle(1)" id="btnAngle1" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-[var(--primary-neon)] hover:text-black transition text-slate-300 font-bold angle-tab" title="Góc Thân Giày">02</button>
+                        <button onclick="switchAngle(2)" id="btnAngle2" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-[var(--primary-neon)] hover:text-black transition text-slate-300 font-bold angle-tab" title="Góc Đế & Đệm">03</button>
+                        <button onclick="switchAngle(3)" id="btnAngle3" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-[var(--primary-neon)] hover:text-black transition text-slate-300 font-bold angle-tab" title="Góc Gót & Hậu">04</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <span class="text-slate-400">Soi chi tiết:</span>
+                    <button onclick="toggleZoom()" id="zoomBtn" class="px-3 py-1 rounded bg-[var(--primary-neon)]/20 text-[var(--primary-neon)] border border-[var(--primary-neon)]/40 hover:bg-[var(--primary-neon)] hover:text-black transition font-bold">🔍 ZOOM CẬN CẢNH</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details & Actions -->
+    <div class="space-y-6">
+        <div>
+            <span class="px-3 py-1 rounded text-xs font-bold bg-[#00F0FF]/20 text-[#00F0FF] border border-[#00F0FF]/30">{{ product.category.name }}</span>
+            <h1 class="cyber-font text-3xl sm:text-4xl font-extrabold text-white mt-3">{{ product.name }}</h1>
+            <p class="text-xs text-slate-400 mt-1">Mã SKU: <span class="text-[#00F0FF]">{{ product.code }}</span></p>
+        </div>
+
+        <div class="text-3xl font-extrabold text-[#00F0FF] neon-text">
+            {{ product.price|floatformat:0 }} VNĐ
+        </div>
+
+        <div class="glass-panel p-4 rounded-xl space-y-2">
+            <h3 class="cyber-font font-bold text-sm text-white">MÔ TẢ CÔNG NGHỆ</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">{{ product.description }}</p>
+        </div>
+
+        <div class="glass-panel p-4 rounded-xl space-y-2">
+            <h3 class="cyber-font font-bold text-sm text-white">THÔNG SỐ KỸ THUẬT VŨ TRỤ</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">{{ product.tech_specs }}</p>
+        </div>
+
+        <!-- Add to Cart Form -->
+        <form action="{% url 'add_to_cart' product.id %}" method="post" class="space-y-4">
+            {% csrf_token %}
+            <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase mb-2">Chọn Biến Thể (Size & Màu)</label>
+                <select name="variant_id" required class="w-full bg-slate-900 border border-[#00F0FF]/40 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#00F0FF]">
+                    {% for v in variants %}
+                        <option value="{{ v.id }}">Size: {{ v.size }} | Màu: {{ v.color }} (Còn lại: {{ v.stock }})</option>
+                    {% empty %}
+                        <option value="">Tạm hết biến thể</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase mb-2">Số lượng</label>
+                <input type="number" name="quantity" value="1" min="1" max="10" class="w-32 bg-slate-900 border border-[#00F0FF]/40 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#00F0FF]">
+            </div>
+
+            <div class="flex flex-wrap gap-4 pt-2">
+                <button type="submit" name="action" value="add" class="flex-1 px-6 py-4 rounded-xl glass-panel text-[#00F0FF] hover:bg-[#00F0FF] hover:text-black transition font-bold text-sm uppercase tracking-wider text-center">THÊM VÀO GIỎ</button>
+                <button type="submit" name="action" value="buy_now" class="flex-1 px-6 py-4 rounded-xl neon-btn text-sm uppercase tracking-wider text-center">MUA NGAY</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const container = document.getElementById('shoe3DContainer');
+    const card = document.getElementById('shoeCard');
+    const shoeInnerBox = document.getElementById('shoeInnerBox');
+    const zoomBtn = document.getElementById('zoomBtn');
+
+    let isZoomed = false;
+    let isDragging = false;
+    let startX, startY;
+    let rotX = 0, rotY = 0;
+
+    // Simulate 4 distinct perspective angles on the EXACT SAME product image using CSS 3D perspectives & pans
+    function switchAngle(index) {
+        rotX = 0; rotY = 0;
+        if (index === 0) {
+            // Front / Standard view
+            shoeInnerBox.style.transform = 'rotateY(0deg) scale(1)';
+        } else if (index === 1) {
+            // Side close-up pan
+            shoeInnerBox.style.transform = 'rotateY(15deg) scale(1.15) translateX(-10px)';
+        } else if (index === 2) {
+            // Sole / Lower angle tilt
+            shoeInnerBox.style.transform = 'rotateX(-15deg) scale(1.1) translateY(10px)';
+        } else if (index === 3) {
+            // Back / Heel angle pan
+            shoeInnerBox.style.transform = 'rotateY(-15deg) scale(1.15) translateX(10px)';
+        }
+        card.style.transform = `rotateX(0deg) rotateY(0deg) scale(${isZoomed ? 1.6 : 1})`;
+
+        // Update active tab styling
+        for(let i=0; i<4; i++) {
+            const btn = document.getElementById(`btnAngle${i}`);
+            if(btn) {
+                if(i === index) {
+                    btn.className = "px-2.5 py-1 rounded bg-[var(--primary-neon)] text-black font-bold transition angle-tab";
+                } else {
+                    btn.className = "px-2.5 py-1 rounded bg-slate-800 hover:bg-[var(--primary-neon)] hover:text-black transition text-slate-300 font-bold angle-tab";
+                }
+            }
+        }
+    }
+
+    function toggleZoom() {
+        isZoomed = !isZoomed;
+        if (isZoomed) {
+            shoeInnerBox.style.transform = 'scale(1.6)';
+            zoomBtn.innerText = '🔍 THU NHỎ LẠI';
+            zoomBtn.classList.add('bg-[var(--primary-neon)]', 'text-black');
+        } else {
+            shoeInnerBox.style.transform = 'scale(1)';
+            zoomBtn.innerText = '🔍 ZOOM CẬN CẢNH';
+            zoomBtn.classList.remove('bg-[var(--primary-neon)]', 'text-black');
+        }
+        card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${isZoomed ? 1.6 : 1})`;
+    }
+
+    if(container && card) {
+        container.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            startY = e.clientY;
+            e.preventDefault();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const deltaX = e.clientX - startX;
+            const deltaY = e.clientY - startY;
+
+            rotY += deltaX * 0.8;
+            rotX -= deltaY * 0.8;
+
+            card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${isZoomed ? 1.6 : 1})`;
+
+            startX = e.clientX;
+            startY = e.clientY;
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (!isDragging) return;
+            isDragging = false;
+        });
+
+        container.addEventListener('mousemove', (e) => {
+            if (isDragging || isZoomed) return;
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            
+            card.style.transform = `rotateX(${-y * 0.08}deg) rotateY(${x * 0.08}deg) scale(1)`;
+        });
+
+        container.addEventListener('mouseleave', () => {
+            if (isDragging || isZoomed) return;
+            card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+    }
+</script>
+{% endblock %}
+
