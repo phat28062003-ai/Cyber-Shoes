@@ -1,0 +1,47 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div class="space-y-8">
+    <div class="glass-panel p-6 rounded-xl flex flex-col md:flex-row justify-between items-center gap-4">
+        <div>
+            <h1 class="cyber-font text-2xl font-bold text-white">DANH MỤC SẢN PHẨM</h1>
+            <p class="text-xs text-slate-400">Khám phá toàn bộ trang thiết bị giày không gian công nghệ cao</p>
+        </div>
+        <form method="get" class="flex gap-2 w-full md:w-auto">
+            <input type="text" name="q" value="{{ query|default:'' }}" placeholder="Tìm kiếm mẫu giày, SKU..." class="bg-slate-900 border border-[#00F0FF]/30 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-[#00F0FF] w-full md:w-64">
+            <button type="submit" class="px-4 py-2 rounded-lg neon-btn text-xs">TÌM KIẾM</button>
+        </form>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="flex flex-wrap gap-2">
+        <a href="{% url 'product_list' %}" class="px-4 py-2 rounded-lg text-xs font-bold {% if not current_category %}bg-[#00F0FF] text-black{% else %}glass-panel text-slate-300 hover:text-[#00F0FF]{% endif %}">TẤT CẢ</a>
+        {% for cat in categories %}
+            <a href="{% url 'product_list' %}?category={{ cat.id }}" class="px-4 py-2 rounded-lg text-xs font-bold {% if current_category == cat.id|stringformat:'s' %}bg-[#00F0FF] text-black{% else %}glass-panel text-slate-300 hover:text-[#00F0FF]{% endif %}">{{ cat.name }}</a>
+        {% endfor %}
+    </div>
+
+    <!-- Products Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {% for p in products %}
+            <div class="glass-panel rounded-xl overflow-hidden flex flex-col justify-between group">
+                <div>
+                    <div class="relative h-48 overflow-hidden bg-slate-900">
+                        <img src="{{ p.image_url|default:'https://images.unsplash.com/photo-1542291026-7eec264c27ff' }}" alt="{{ p.name }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded text-xs font-bold bg-[#00F0FF]/80 text-black">{{ p.category.name }}</span>
+                    </div>
+                    <div class="p-5 space-y-2">
+                        <h3 class="cyber-font font-bold text-base text-white truncate">{{ p.name }}</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">{{ p.description }}</p>
+                    </div>
+                </div>
+                <div class="p-5 pt-0 flex items-center justify-between">
+                    <span class="text-[#00F0FF] font-bold text-base">{{ p.price|floatformat:0 }}đ</span>
+                    <a href="{% url 'product_detail' p.id %}" class="px-3 py-1.5 rounded-lg neon-btn text-xs">XEM & MUA</a>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-span-full text-center py-16 text-slate-400 glass-panel rounded-xl">Không tìm thấy mẫu giày nào phù hợp với yêu cầu của bạn.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

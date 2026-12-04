@@ -1,0 +1,16 @@
+Django==6.1.2
+strawberry-graphql==0.341.3
+strawberry-graphql-django==0.97.0
+gunicorn==26.2.0
+psycopg2-binary==2.9.13
+dj-database-url==3.1.2
+python-dotenv==1.2.4
+Pillow==13.0.0
+asgiref==3.13.0
+sqlparse==0.6.0
+tzdata==2026.5
+graphql-core==3.3.2
+typing-extensions==4.16.0
+python-dateutil==4.0.0
+packaging==26.4
+cross-web==0.9.0

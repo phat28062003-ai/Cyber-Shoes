@@ -1,0 +1,13 @@
+cyber_shoes/venv/
+cyber_shoes/__pycache__/
+cyber_shoes/**/__pycache__/
+cyber_shoes/*.pyc
+cyber_shoes/db.sqlite3
+sdsp-fe-exercise/node_modules/
+sdsp-fe-exercise/dist/
+sdsp2027/node_modules/
+sdsp2027/backend/.venv/
+sdsp2027/backend/__pycache__/
+sdsp2027/backend/**/__pycache__/
+.env
+.DS_Store

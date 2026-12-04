@@ -1,0 +1,45 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div class="max-w-md mx-auto space-y-8 py-8">
+    <div class="glass-panel p-8 rounded-2xl text-center space-y-3">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#00F0FF] to-[#8B5CF6] flex items-center justify-center font-bold text-black text-xl mx-auto shadow-[0_0_20px_#00F0FF]">TP</div>
+        <h1 class="cyber-font text-2xl font-bold text-white neon-text" data-i18n="register-title">ĐĂNG KÝ TÀI KHOẢN</h1>
+        <p class="text-xs text-slate-400" data-i18n="register-subtitle">Khởi tạo danh tính mới trên trạm Shop Giày TP</p>
+    </div>
+
+    <div class="glass-panel p-8 rounded-2xl space-y-6">
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            {% if form.errors %}
+                <div class="p-3 rounded bg-red-500/20 text-red-300 text-xs border border-red-500/30 space-y-1">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <p>{{ field.label }}: {{ error }}</p>
+                        {% endfor %}
+                    {% endfor %}
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase mb-1" data-i18n="register-username">Tên tài khoản</label>
+                <input type="text" name="username" required class="w-full bg-slate-900 border border-[#00F0FF]/30 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#00F0FF]">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase mb-1" data-i18n="register-password">Mật khẩu</label>
+                <input type="password" name="password1" required class="w-full bg-slate-900 border border-[#00F0FF]/30 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#00F0FF]">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase mb-1" data-i18n="register-confirm-password">Xác nhận mật khẩu</label>
+                <input type="password" name="password2" required class="w-full bg-slate-900 border border-[#00F0FF]/30 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#00F0FF]">
+            </div>
+            <button type="submit" class="w-full py-4 rounded-xl neon-btn text-xs uppercase tracking-wider mt-2" data-i18n="register-btn">ĐĂNG KÝ</button>
+        </form>
+
+        <div class="text-center text-xs text-slate-400 pt-4 border-t border-[#00F0FF]/20">
+            <span data-i18n="register-has-account">Đã có tài khoản?</span> <a href="{% url 'login' %}" class="text-[#00F0FF] font-bold hover:underline" data-i18n="register-login-link">Đăng nhập</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
