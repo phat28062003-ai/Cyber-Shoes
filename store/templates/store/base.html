@@ -289,17 +289,17 @@
                     VI / EN
                 </button>
 
-                <a href="{% url 'cart_detail' %}" class="relative px-4 py-2 rounded-xl glass-panel text-white hover:text-[var(--primary-neon)] transition flex items-center space-x-2 text-sm font-semibold">
-                    <svg class="w-5 h-5 text-[var(--primary-neon)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-                    <span class="hidden sm:inline">Giỏ Hàng</span>
+                <a href="{% url 'cart_detail' %}" class="relative px-3 py-2 rounded-xl glass-panel text-white hover:text-[var(--primary-neon)] transition flex items-center space-x-1.5 text-xs font-semibold whitespace-nowrap">
+                    <svg class="w-4 h-4 text-[var(--primary-neon)] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    <span data-i18n="cart-text">Giỏ Hàng</span>
                     {% if cart_count > 0 %}
-                        <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[var(--primary-neon)] text-black text-xs font-bold flex items-center justify-center shadow-[0_0_10px_var(--primary-neon)]">{{ cart_count }}</span>
+                        <span class="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[var(--primary-neon)] text-black text-[10px] font-bold flex items-center justify-center shadow-[0_0_10px_var(--primary-neon)]">{{ cart_count }}</span>
                     {% endif %}
                 </a>
 
                 {% if user.is_authenticated %}
                     <div class="relative group">
-                        <button class="px-4 py-2 rounded-xl glass-panel text-white hover:text-[var(--primary-neon)] transition flex items-center space-x-2 text-sm font-semibold">
+                        <button class="px-3 py-2 rounded-xl glass-panel text-white hover:text-[var(--primary-neon)] transition flex items-center space-x-1 text-xs font-semibold whitespace-nowrap">
                             <span>{{ user.username }}</span>
                         </button>
                         <div class="absolute right-0 mt-2 w-48 glass-panel rounded-xl shadow-xl py-2 hidden group-hover:block border border-[var(--primary-neon)]/30">
@@ -314,8 +314,8 @@
                     </div>
                 {% else %}
                     <div class="flex items-center space-x-2">
-                        <a href="{% url 'login' %}" class="px-4 py-2 rounded-xl glass-panel text-white hover:text-[var(--primary-neon)] transition text-sm font-semibold">Đăng Nhập</a>
-                        <a href="{% url 'register' %}" class="px-4 py-2 rounded-xl neon-btn text-sm">Đăng Ký</a>
+                        <a href="{% url 'login' %}" class="px-3 py-2 rounded-xl glass-panel text-white hover:text-[var(--primary-neon)] transition text-xs font-semibold whitespace-nowrap" data-i18n="auth-login">Đăng Nhập</a>
+                        <a href="{% url 'register' %}" class="px-3 py-2 rounded-xl neon-btn text-xs whitespace-nowrap" data-i18n="auth-register">Đăng Ký</a>
                     </div>
                 {% endif %}
             </div>
@@ -412,6 +412,8 @@
                 'nav-feedback': 'Góp Ý',
                 'nav-contact': 'Liên Hệ',
                 'cart-text': 'Giỏ Hàng',
+                'auth-login': 'Đăng Nhập',
+                'auth-register': 'Đăng Ký',
                 'hero-badge': 'TRẠM TRANG BỊ KHÔNG GIAN 2026',
                 'hero-title-1': 'CHUYỂN HÓA',
                 'hero-title-2': 'TƯƠNG LAI',
@@ -518,6 +520,8 @@
                 'nav-feedback': 'Feedback',
                 'nav-contact': 'Contact',
                 'cart-text': 'Cart',
+                'auth-login': 'Login',
+                'auth-register': 'Register',
                 'hero-badge': 'CYBER GEAR STATION 2026',
                 'hero-title-1': 'TRANSFORMING THE',
                 'hero-title-2': 'FUTURE',
